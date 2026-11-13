@@ -1,0 +1,302 @@
+/* =========================================================
+   EKONEKO — OUR STORY FRESH ENVIRONMENT
+   Cat + blue butterflies
+   This stylesheet only adds the decorative scene.
+========================================================= */
+
+.intro {
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The whole decorative scene stays behind the text. */
+.story-cat-scene {
+  position: absolute;
+  z-index: -1;
+  left: -3%;
+  bottom: -4%;
+  width: 43%;
+  height: 94%;
+  pointer-events: none;
+}
+
+/* Soft environmental glow behind the cat */
+.story-cat-scene::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  bottom: 3%;
+  width: 78%;
+  height: 48%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(126, 183, 172, 0.22) 0%,
+      rgba(126, 183, 172, 0.10) 42%,
+      transparent 72%
+    );
+  filter: blur(18px);
+}
+
+/* Cat image */
+.story-cat {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(330px, 92%);
+  height: auto;
+  max-height: 82%;
+  object-fit: contain;
+  object-position: bottom center;
+  border-radius: 0;
+
+  /* Blend the supplied illustration into the page instead of
+     showing it as a rectangular sticker. */
+  opacity: 0.96;
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 76% at 48% 58%,
+    #000 48%,
+    rgba(0, 0, 0, 0.92) 62%,
+    rgba(0, 0, 0, 0.35) 79%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 76% at 48% 58%,
+    #000 48%,
+    rgba(0, 0, 0, 0.92) 62%,
+    rgba(0, 0, 0, 0.35) 79%,
+    transparent 100%
+  );
+  filter:
+    saturate(0.94)
+    contrast(0.97)
+    drop-shadow(0 20px 24px rgba(30, 74, 70, 0.10));
+
+  animation: cat-breathe 5.5s ease-in-out infinite;
+}
+
+/* Ground */
+.story-grass {
+  position: absolute;
+  left: -3%;
+  bottom: 0;
+  width: 90%;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(77, 130, 120, 0.16),
+    transparent 70%
+  );
+  filter: blur(5px);
+}
+
+/* =========================================================
+   BLUE BUTTERFLIES
+========================================================= */
+
+.story-butterfly {
+  position: absolute;
+  width: 34px;
+  height: 28px;
+  transform-origin: center;
+  z-index: 2;
+  filter: drop-shadow(0 5px 7px rgba(32, 91, 116, 0.12));
+}
+
+.story-butterfly .wing {
+  position: absolute;
+  top: 7px;
+  width: 15px;
+  height: 20px;
+  border-radius: 70% 35% 70% 35%;
+  background: linear-gradient(
+    145deg,
+    #b8eff1 0%,
+    #66c8dd 45%,
+    #3b8fbd 100%
+  );
+  border: 1px solid rgba(31, 103, 137, 0.42);
+}
+
+.story-butterfly .wing-left {
+  left: 1px;
+  transform: rotate(25deg);
+  transform-origin: right bottom;
+}
+
+.story-butterfly .wing-right {
+  right: 1px;
+  transform: scaleX(-1) rotate(25deg);
+  transform-origin: left bottom;
+}
+
+.story-butterfly .butterfly-body {
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  width: 3px;
+  height: 17px;
+  border-radius: 50%;
+  background: #245b70;
+  transform: translateX(-50%);
+}
+
+.story-butterfly::before,
+.story-butterfly::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid rgba(36, 91, 112, 0.7);
+  border-radius: 50%;
+}
+
+.story-butterfly::before {
+  transform: translateX(-7px) rotate(25deg);
+}
+
+.story-butterfly::after {
+  transform: translateX(-1px) rotate(-25deg);
+}
+
+/* Different flight paths */
+.story-butterfly-one {
+  left: 55%;
+  top: 18%;
+  transform: scale(0.8);
+  animation: butterfly-one-flight 9s ease-in-out infinite;
+}
+
+.story-butterfly-two {
+  left: 24%;
+  top: 34%;
+  transform: scale(0.58);
+  animation: butterfly-two-flight 11s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+.story-butterfly-three {
+  left: 63%;
+  top: 46%;
+  transform: scale(0.46);
+  animation: butterfly-three-flight 8s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+@keyframes butterfly-one-flight {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-5deg) scale(0.8);
+  }
+  25% {
+    transform: translate(25px, -24px) rotate(8deg) scale(0.8);
+  }
+  50% {
+    transform: translate(55px, 8px) rotate(-4deg) scale(0.8);
+  }
+  75% {
+    transform: translate(28px, 32px) rotate(7deg) scale(0.8);
+  }
+}
+
+@keyframes butterfly-two-flight {
+  0%, 100% {
+    transform: translate(0, 0) rotate(4deg) scale(0.58);
+  }
+  30% {
+    transform: translate(-20px, -26px) rotate(-10deg) scale(0.58);
+  }
+  65% {
+    transform: translate(38px, -42px) rotate(8deg) scale(0.58);
+  }
+}
+
+@keyframes butterfly-three-flight {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-3deg) scale(0.46);
+  }
+  35% {
+    transform: translate(22px, -22px) rotate(9deg) scale(0.46);
+  }
+  70% {
+    transform: translate(-18px, 18px) rotate(-7deg) scale(0.46);
+  }
+}
+
+@keyframes cat-breathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Keep the text above the decorative scene */
+.intro-main,
+.intro .section-index,
+.intro .leaf-art {
+  position: relative;
+  z-index: 3;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .story-cat-scene {
+    left: -6%;
+    width: 39%;
+  }
+
+  .story-cat {
+    width: 270px;
+  }
+}
+
+/* Mobile: move the cat to the lower edge so it doesn't fight the copy */
+@media (max-width: 760px) {
+  .story-cat-scene {
+    left: 50%;
+    bottom: -2%;
+    width: 55%;
+    height: 42%;
+    transform: translateX(-50%);
+    opacity: 0.72;
+  }
+
+  .story-cat {
+    width: 220px;
+  }
+
+  .story-butterfly-one {
+    left: 42%;
+    top: 5%;
+  }
+
+  .story-butterfly-two {
+    left: 15%;
+    top: 28%;
+  }
+
+  .story-butterfly-three {
+    left: 70%;
+    top: 36%;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .story-cat,
+  .story-butterfly-one,
+  .story-butterfly-two,
+  .story-butterfly-three {
+    animation: none;
+  }
+}

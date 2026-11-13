@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+torch
+numpy
+joblib
+scikit-learn==1.7.2

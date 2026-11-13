@@ -1,0 +1,169 @@
+/* =========================================
+   EkoNeko Prototype Reveal
+   ========================================= */
+
+.prototype-reveal {
+  position: relative;
+  width: 100%;
+  min-height: 560px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: transparent;
+}
+
+/* Soft teal atmosphere behind the prototype */
+.prototype-reveal::before {
+  content: "";
+  position: absolute;
+  inset: 8% 15%;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(91, 173, 166, 0.20) 0%,
+      rgba(91, 173, 166, 0.08) 35%,
+      transparent 72%
+    );
+
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+/* Small ambient glow */
+.prototype-reveal-glow {
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  left: 50%;
+  top: 52%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(95, 185, 178, 0.16) 0%,
+    rgba(95, 185, 178, 0.06) 38%,
+    transparent 72%
+  );
+
+  filter: blur(25px);
+
+  pointer-events: none;
+}
+
+/* Product wrapper */
+.prototype-reveal-product {
+  position: relative;
+
+  width: min(520px, 68vw);
+  max-width: 520px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 2;
+
+  transform-origin: center bottom;
+
+  will-change: transform, opacity;
+}
+
+/* Actual prototype image */
+.prototype-reveal-product img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  max-height: 500px;
+
+  object-fit: contain;
+
+  /* Removes the feeling of a rectangular image */
+  mix-blend-mode: normal;
+
+  /* Very subtle grounding */
+  filter:
+    drop-shadow(0 25px 35px rgba(0, 0, 0, 0.22))
+    drop-shadow(0 0 35px rgba(86, 177, 169, 0.08));
+}
+
+/* Ground glow underneath the product */
+.prototype-reveal-product::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 2%;
+
+  width: 62%;
+  height: 28px;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(72, 166, 158, 0.20),
+    transparent 70%
+  );
+
+  filter: blur(14px);
+
+  z-index: -1;
+}
+
+
+/* =========================================
+   Responsive
+   ========================================= */
+
+@media (max-width: 900px) {
+  .prototype-reveal {
+    min-height: 480px;
+  }
+
+  .prototype-reveal-product {
+    width: min(460px, 78vw);
+  }
+}
+
+@media (max-width: 600px) {
+  .prototype-reveal {
+    min-height: 400px;
+  }
+
+  .prototype-reveal-product {
+    width: 84vw;
+  }
+
+  .prototype-reveal-product img {
+    max-height: 380px;
+  }
+
+  .prototype-reveal-glow {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+
+/* =========================================
+   Reduced Motion
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .prototype-reveal-product {
+    transform: none !important;
+  }
+}

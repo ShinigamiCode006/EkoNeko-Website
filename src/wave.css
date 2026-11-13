@@ -1,0 +1,140 @@
+.wave-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #c5d7d9;
+  padding: clamp(7rem, 16vh, 11rem) clamp(1rem, 4vw, 3rem);
+}
+.wave-water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.wave-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.wave-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+@media (max-width: 820px) {
+  .wave-grid { grid-template-columns: 1fr; }
+}
+.wave-card {
+  position: relative;
+  overflow: hidden;
+}
+/* the foam that washes over each box as it arrives */
+.wave-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(255,255,255,0) 0%, rgba(255,255,255,.85) 45%, rgba(197,215,217,0) 100%);
+}
+
+/* jellyfish: drift in with the first wave, then swim slowly across */
+.jelly {
+  position: absolute;
+  z-index: -1;
+  width: clamp(80px, 11vw, 150px);
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2.4s ease 1.2s;
+}
+.is-in .jelly { opacity: .92; }
+.jelly-a { top: 3%; left: -12%; animation: swim-a 46s ease-in-out infinite alternate, bob 7s ease-in-out infinite; }
+.jelly-b { bottom: 2%; right: -12%; width: clamp(50px, 7vw, 95px); animation: swim-b 58s ease-in-out infinite alternate, bob 9s ease-in-out -3s infinite; }
+@keyframes swim-a { to { left: 82%; } }
+@keyframes swim-b { to { right: 80%; } }
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-26px) rotate(3deg); }
+}
+
+.jelly-bell { transform-box: fill-box; transform-origin: 50% 0; animation: pulse 3.4s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { transform: scale(1, 1); }
+  45% { transform: scale(1.07, .9); }
+}
+.jelly-tentacles path {
+  fill: none;
+  stroke: #4a6fb0;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { transform: rotate(-3deg) skewX(-2deg); }
+  to { transform: rotate(3deg) skewX(2deg); }
+}
+.jelly-bubble { fill: none; stroke: #4a6fb0; stroke-width: 1; animation: rise 6s ease-in infinite; }
+.jelly-bubble.b2 { animation-delay: -2s; }
+.jelly-bubble.b3 { animation-delay: -4s; }
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-50px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jelly, .jelly *, .wave-wash { animation: none !important; transition: none !important; }
+  .is-in .jelly { opacity: .9; }
+}
+/* ---------- EKONEKO PROTOTYPE VIDEO ---------- */
+
+.video-reveal-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 45px auto 70px;
+  z-index: 5;
+}
+
+.video-reveal-wrapper .prototype-video-section {
+  min-height: 520px;
+  margin: 0;
+  padding: 0;
+}
+/* ================================
+   EKONEKO — PAGE 2 TYPOGRAPHY
+================================ */
+
+.how-heading h2 {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: clamp(52px, 6vw, 78px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  color: #183f42;
+}
+
+.how-heading h2 em {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  color: #397d78;
+}
+
+.how-heading .eyebrow {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #315f62;
+}
+
+.how-intro {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #315b5e;
+}

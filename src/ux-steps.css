@@ -1,0 +1,235 @@
+/* =========================================================
+   EKONEKO — UX PASS 2
+   Interactive How It Works cards
+   Visual design stays the same; this adds feedback only.
+   ========================================================= */
+
+/* The card now feels "alive" without becoming flashy. */
+.wave-card {
+  cursor: pointer;
+  will-change: transform;
+}
+
+/* Keep the existing card look, but make the interaction clear. */
+.wave-card:hover,
+.wave-card:focus-within {
+  z-index: 8;
+}
+
+/* A very small lift on the actual science card. */
+.wave-card:hover .step-card,
+.wave-card:focus-within .step-card {
+  transform: translateY(-7px);
+  box-shadow:
+    0 20px 38px rgba(36, 71, 71, 0.11),
+    0 2px 0 rgba(255, 255, 255, 0.45) inset;
+}
+
+/* Keyboard users get the same feedback as mouse users. */
+.wave-card:focus-within {
+  outline: none;
+}
+
+.wave-card:focus-within .step-card {
+  outline: 2px solid rgba(73, 126, 119, 0.35);
+  outline-offset: 5px;
+}
+
+/* ---------------------------------------------------------
+   STEP ART — subtle "scientific instrument waking up"
+   --------------------------------------------------------- */
+
+.wave-card .step-illustration,
+.wave-card .art {
+  transition:
+    transform 520ms cubic-bezier(.22, 1, .36, 1),
+    filter 520ms ease;
+}
+
+.wave-card:hover .step-illustration,
+.wave-card:focus-within .step-illustration,
+.wave-card:hover .art,
+.wave-card:focus-within .art {
+  transform: translateY(-3px) scale(1.025);
+  filter: saturate(1.05);
+}
+
+/* ---------------------------------------------------------
+   STEP 01 — beam gently activates
+   --------------------------------------------------------- */
+
+.wave-card:hover .light-illustration .beam,
+.wave-card:focus-within .light-illustration .beam {
+  animation: ekoneko-beam-pulse 1.35s ease-in-out infinite;
+}
+
+.wave-card:hover .light-illustration .lens,
+.wave-card:focus-within .light-illustration .lens {
+  animation: ekoneko-lens-focus 1.8s ease-in-out infinite;
+}
+
+@keyframes ekoneko-beam-pulse {
+  0%, 100% {
+    opacity: .55;
+    transform: rotate(-25deg) scaleX(.92);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(-25deg) scaleX(1.04);
+  }
+}
+
+@keyframes ekoneko-lens-focus {
+  0%, 100% {
+    transform: rotate(35deg) scale(1);
+  }
+  50% {
+    transform: rotate(35deg) scale(1.06);
+  }
+}
+
+/* ---------------------------------------------------------
+   STEP 02 — particles respond to the scattering event
+   --------------------------------------------------------- */
+
+.wave-card:hover .scatter-illustration i,
+.wave-card:focus-within .scatter-illustration i {
+  animation: ekoneko-particle-drift 1.8s ease-in-out infinite;
+}
+
+.wave-card:hover .scatter-illustration i:nth-of-type(2),
+.wave-card:focus-within .scatter-illustration i:nth-of-type(2) {
+  animation-delay: .18s;
+}
+
+.wave-card:hover .scatter-illustration i:nth-of-type(3),
+.wave-card:focus-within .scatter-illustration i:nth-of-type(3) {
+  animation-delay: .34s;
+}
+
+.wave-card:hover .scatter-illustration i:nth-of-type(4),
+.wave-card:focus-within .scatter-illustration i:nth-of-type(4) {
+  animation-delay: .5s;
+}
+
+.wave-card:hover .scatter-ray,
+.wave-card:focus-within .scatter-ray {
+  animation: ekoneko-ray-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes ekoneko-particle-drift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(5px, -4px);
+  }
+}
+
+@keyframes ekoneko-ray-pulse {
+  0%, 100% {
+    opacity: .35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------
+   STEP 03 — signal becomes active
+   --------------------------------------------------------- */
+
+.wave-card:hover .signal-illustration svg,
+.wave-card:focus-within .signal-illustration svg {
+  animation: ekoneko-signal-breathe 1.5s ease-in-out infinite;
+}
+
+.wave-card:hover .signal-illustration path,
+.wave-card:focus-within .signal-illustration path {
+  stroke-width: 2.4;
+}
+
+.wave-card:hover .signal-dot,
+.wave-card:focus-within .signal-dot {
+  animation: ekoneko-signal-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes ekoneko-signal-breathe {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1.025);
+  }
+}
+
+@keyframes ekoneko-signal-dot {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+/* ---------------------------------------------------------
+   STEP NUMBER / ICON — tiny feedback
+   --------------------------------------------------------- */
+
+.wave-card:hover .step-icon,
+.wave-card:focus-within .step-icon {
+  transform: rotate(5deg) scale(1.06);
+  border-color: rgba(82, 132, 122, .55);
+  background: rgba(255, 255, 255, .22);
+}
+
+.wave-card .step-icon {
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    background 300ms ease;
+}
+
+/* ---------------------------------------------------------
+   EXISTING SCROLL STORY — make the stagger feel intentional
+   --------------------------------------------------------- */
+
+.wave-section.is-in .wave-card:nth-child(1) {
+  --ux-step: 0ms;
+}
+
+.wave-section.is-in .wave-card:nth-child(2) {
+  --ux-step: 180ms;
+}
+
+.wave-section.is-in .wave-card:nth-child(3) {
+  --ux-step: 360ms;
+}
+
+/* ---------------------------------------------------------
+   Reduced motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-card:hover .light-illustration .beam,
+  .wave-card:hover .light-illustration .lens,
+  .wave-card:hover .scatter-illustration i,
+  .wave-card:hover .scatter-ray,
+  .wave-card:hover .signal-illustration svg,
+  .wave-card:hover .signal-dot,
+  .wave-card:focus-within .light-illustration .beam,
+  .wave-card:focus-within .light-illustration .lens,
+  .wave-card:focus-within .scatter-illustration i,
+  .wave-card:focus-within .scatter-ray,
+  .wave-card:focus-within .signal-illustration svg,
+  .wave-card:focus-within .signal-dot {
+    animation: none;
+  }
+
+  .wave-card:hover .step-card,
+  .wave-card:focus-within .step-card {
+    transform: none;
+  }
+}

@@ -1,0 +1,68 @@
+/* EkoNeko UX Pass 1 — navigation only. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+#top,
+#story,
+#how,
+#prototype,
+#ml-predictor,
+#contact {
+  scroll-margin-top: 84px;
+}
+
+.nav-links .ux-nav-link {
+  position: relative;
+  transition: opacity 180ms ease, color 180ms ease;
+}
+
+.nav-links .ux-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: center;
+  background: currentColor;
+  opacity: 0;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.nav-links .ux-nav-link:hover::after,
+.nav-links .ux-nav-link.is-active::after {
+  transform: scaleX(1);
+  opacity: 0.75;
+}
+
+.nav-links .ux-nav-link.is-active {
+  opacity: 1;
+}
+
+.nav-links:has(.ux-nav-link.is-active) .ux-nav-link:not(.is-active) {
+  opacity: 0.68;
+}
+
+.ux-nav-pill {
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.ux-nav-pill:hover,
+.ux-nav-pill.is-active {
+  transform: translateY(-1px);
+}
+
+.ux-brand {
+  transition: opacity 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nav-links .ux-nav-link,
+  .nav-links .ux-nav-link::after,
+  .ux-nav-pill,
+  .ux-brand { transition: none; }
+}

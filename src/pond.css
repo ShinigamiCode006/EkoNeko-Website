@@ -1,0 +1,278 @@
+
+/* =========================================
+   EKONEKO — POND BACKGROUND
+   Palette: Teal, Seafoam, Ivory
+   ========================================= */
+
+/* Base page */
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  background: #0b292b;
+}
+
+body {
+  min-height: 100vh;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent;
+}
+
+/* Main pond background */
+.pond {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 18% 15%,
+      rgba(105, 153, 143, 0.34),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 82% 72%,
+      rgba(66, 119, 113, 0.32),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      #0b292b 0%,
+      #12383a 48%,
+      #0b292c 100%
+    );
+}
+
+/* Slow light drifting through the water */
+.pond::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(175, 214, 201, 0.07),
+      transparent 55%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(203, 230, 219, 0.05) 50%,
+      transparent 75%
+    );
+  animation: pond-light-drift 38s ease-in-out infinite alternate;
+}
+
+/* SVG water lines */
+.pond-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #b8d9cf;
+  opacity: 0.75;
+}
+
+.pond-lines .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-dasharray: 8 18 44 24;
+  animation: pond-line-drift var(--t, 80s) linear infinite;
+}
+
+.pond-lines .line.back {
+  stroke: #6faaa0;
+  stroke-dasharray: 20 28 4 34;
+  animation-direction: reverse;
+}
+
+/* Floating lily pads and pond decorations */
+.pond-item {
+  position: absolute;
+  display: block;
+  transform-origin: 50% 50%;
+  animation:
+    pond-float var(--d, 60s) ease-in-out infinite alternate;
+  animation-delay: var(--l, 0s);
+  will-change: transform;
+}
+
+.pond-item.pad {
+  filter: drop-shadow(0 9px 16px rgba(0, 13, 17, 0.16));
+  opacity: 0.9;
+}
+
+.pond-item.lily {
+  filter: drop-shadow(0 8px 14px rgba(0, 13, 17, 0.12));
+  opacity: 0.94;
+}
+
+/* Gentle water ripples */
+.pond-ring {
+  position: absolute;
+  width: 42px;
+  height: 15px;
+  margin: -7px 0 0 -21px;
+  border: 1px solid rgba(196, 225, 215, 0.34);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+  animation: pond-ripple 9s ease-out infinite;
+}
+
+.pond-ring::after {
+  content: "";
+  position: absolute;
+  inset: 5px 9px;
+  border: 1px solid rgba(196, 225, 215, 0.2);
+  border-radius: 50%;
+}
+
+/* Small floating water droplets */
+.pond-dew {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #f2f7eb 0 8%,
+      #c5e0d4 25%,
+      rgba(148, 194, 180, 0.25) 72%
+    );
+  border: 1px solid rgba(224, 242, 231, 0.42);
+  box-shadow: 0 0 14px rgba(173, 220, 205, 0.15);
+  opacity: 0.62;
+  animation: pond-dew-drift 12s ease-in-out infinite alternate;
+}
+
+/* Soft edge shading */
+.pond-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(4, 23, 27, 0.04),
+      transparent 25%,
+      transparent 72%,
+      rgba(4, 23, 27, 0.14)
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 48%,
+      rgba(2, 19, 22, 0.2) 100%
+    );
+}
+
+/* Slow floating motion */
+@keyframes pond-float {
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(var(--r0, 0deg));
+  }
+
+  50% {
+    transform:
+      translate3d(
+        var(--dx, 18px),
+        calc(var(--dy, 12px) * -0.45),
+        0
+      )
+      rotate(var(--r1, 5deg));
+  }
+
+  100% {
+    transform:
+      translate3d(
+        calc(var(--dx, 18px) * -0.45),
+        var(--dy, 12px),
+        0
+      )
+      rotate(var(--r0, 0deg));
+  }
+}
+
+/* Water lines drifting slowly */
+@keyframes pond-line-drift {
+  from {
+    stroke-dashoffset: 0;
+    transform: translateX(-2%);
+  }
+
+  to {
+    stroke-dashoffset: -260;
+    transform: translateX(2%);
+  }
+}
+
+/* Ripple animation */
+@keyframes pond-ripple {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: rotate(-14deg) scale(0.78);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: rotate(-14deg) scale(1.22);
+  }
+}
+
+/* Droplet movement */
+@keyframes pond-dew-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.38;
+  }
+
+  to {
+    transform: translate3d(5px, -9px, 0) scale(1.08);
+    opacity: 0.76;
+  }
+}
+
+/* Underwater light movement */
+@keyframes pond-light-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) rotate(-2deg);
+  }
+
+  to {
+    transform: translate3d(1.5%, 1%, 0) rotate(2deg);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .pond-lines {
+    opacity: 0.5;
+  }
+
+  .pond-item.pad {
+    opacity: 0.75;
+  }
+}
+
+/* Accessibility: reduce motion when requested */
+@media (prefers-reduced-motion: reduce) {
+  .pond::before,
+  .pond-lines .line,
+  .pond-item,
+  .pond-ring,
+  .pond-dew {
+    animation: none !important;
+  }
+}

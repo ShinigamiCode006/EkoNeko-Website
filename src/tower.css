@@ -1,0 +1,141 @@
+/* =========================================================
+   EKONEKO — PROTOTYPE TOWER
+   IMPORTANT:
+   This stylesheet is intentionally scoped to #prototype
+   so it cannot affect the rest of the website.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   PROTOTYPE ART AREA
+   --------------------------------------------------------- */
+
+#prototype .prototype-art {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 420px;
+  min-height: 420px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  /* Keep the existing teal atmosphere */
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(104, 157, 145, 0.18),
+      transparent 68%
+    );
+}
+
+
+/* ---------------------------------------------------------
+   PROTOTYPE IMAGE
+   --------------------------------------------------------- */
+
+#prototype .prototype-img {
+  position: relative;
+
+  display: block;
+
+  width: min(420px, 82%);
+  max-width: 100%;
+  height: auto;
+
+  margin: 0 auto;
+
+  z-index: 2;
+
+  box-sizing: border-box;
+
+  /*
+    No absolute positioning.
+    No translateX.
+    This prevents the image from pushing the
+    entire webpage sideways.
+  */
+
+  transform: translateY(0);
+
+  filter:
+    drop-shadow(0 22px 26px rgba(0, 0, 0, 0.30));
+
+  animation: ekoneko-tower-settle 6s
+    ease-in-out
+    infinite;
+}
+
+
+/* ---------------------------------------------------------
+   VERY SUBTLE FLOAT
+   --------------------------------------------------------- */
+
+@keyframes ekoneko-tower-settle {
+
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #prototype .prototype-img {
+    animation: none;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ---------------------------------------------------------
+   TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+
+  #prototype .prototype-art {
+    height: 390px;
+    min-height: 390px;
+  }
+
+  #prototype .prototype-img {
+    width: min(380px, 78%);
+  }
+
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+
+  #prototype .prototype-art {
+    height: 330px;
+    min-height: 330px;
+  }
+
+  #prototype .prototype-img {
+    width: min(330px, 82%);
+  }
+
+}

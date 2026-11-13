@@ -1,0 +1,56 @@
+/* EkoNeko prototype drop animation
+   The MP4 already contains the blended teal environment,
+   landing shadow, gentle bounce and impact ripple. */
+
+.prototype-drop-section {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 34px 0 54px;
+  background: transparent;
+}
+
+.prototype-drop-video-wrap {
+  position: relative;
+  width: min(1120px, 94vw);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 28px;
+  isolation: isolate;
+  box-shadow:
+    0 30px 80px rgba(3, 38, 45, 0.18),
+    0 8px 28px rgba(3, 38, 45, 0.12);
+}
+
+.prototype-drop-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Keeps the animation calm if the visitor prefers reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .prototype-drop-video {
+    /* The video still shows the final product, but does not
+       become visually aggressive. */
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .prototype-drop-section {
+    min-height: auto;
+    padding: 20px 0 36px;
+  }
+
+  .prototype-drop-video-wrap {
+    width: 96vw;
+    border-radius: 20px;
+  }
+}

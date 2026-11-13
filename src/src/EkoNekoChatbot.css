@@ -1,0 +1,495 @@
+
+.ekoneko-chatbot {
+  --eko-teal: #176b68;
+  --eko-dark: #164b4b;
+  --eko-mint: #dff4ec;
+  --eko-cream: #fffdf6;
+  --eko-text: #244d4a;
+
+  font-family: inherit;
+  color: var(--eko-text);
+  position: fixed;
+  right: 26px;
+  bottom: 24px;
+  z-index: 9999;
+}
+
+/* Floating cat launcher */
+
+.ekoneko-chat-toggle {
+  width: 66px;
+  height: 66px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d9f4e8, #a8dfcf);
+  box-shadow: 0 8px 28px rgba(13, 65, 61, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ekoneko-chat-toggle:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 32px rgba(13, 65, 61, 0.3);
+}
+
+.ekoneko-toggle-cat {
+  font-size: 31px;
+  line-height: 1;
+}
+
+.ekoneko-toggle-sparkle {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  font-size: 17px;
+  color: #398a7a;
+  animation: ekoneko-sparkle 2s ease-in-out infinite;
+}
+
+.ekoneko-chat-toggle-open {
+  background: var(--eko-teal);
+}
+
+.ekoneko-toggle-close {
+  color: white;
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.ekoneko-chat-tooltip {
+  position: absolute;
+  right: 78px;
+  bottom: 15px;
+  width: max-content;
+  max-width: 190px;
+  padding: 11px 15px;
+  background: var(--eko-cream);
+  border: 1px solid #d7ebe2;
+  border-radius: 15px 15px 4px 15px;
+  box-shadow: 0 5px 20px rgba(16, 67, 60, 0.1);
+  font-size: 12px;
+  animation: ekoneko-float 3s ease-in-out infinite;
+}
+
+.ekoneko-chat-tooltip span {
+  color: #479b86;
+  margin-left: 4px;
+}
+
+/* Chat window */
+
+.ekoneko-chat-window {
+  position: absolute;
+  right: 0;
+  bottom: 84px;
+  width: 365px;
+  height: min(560px, calc(100dvh - 130px));
+  min-height: 390px;
+  background: var(--eko-cream);
+  border: 1px solid rgba(82, 147, 125, 0.3);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 65px rgba(13, 55, 51, 0.22);
+  display: flex;
+  flex-direction: column;
+  animation: ekoneko-window-in 0.25s ease-out;
+}
+
+/* Header */
+
+.ekoneko-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 19px 18px;
+  background: linear-gradient(120deg, #185e5a, #2e8174);
+  color: white;
+  flex-shrink: 0;
+}
+
+.ekoneko-chat-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #e0f5e9;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+}
+
+.ekoneko-chat-heading {
+  flex: 1;
+}
+
+.ekoneko-chat-heading h2 {
+  margin: 0 0 4px;
+  color: white;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+.ekoneko-chat-heading p {
+  margin: 0;
+  color: #e0f4ec;
+  font-size: 11px;
+}
+
+.ekoneko-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b5f1bd;
+  margin-right: 6px;
+  box-shadow: 0 0 7px rgba(181, 241, 189, 0.6);
+}
+
+.ekoneko-close-button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 25px;
+  line-height: 1;
+  transition: background 0.2s ease;
+}
+
+.ekoneko-close-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Chat body */
+
+.ekoneko-chat-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 17px 15px 12px;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(203, 237, 221, 0.34),
+      transparent 32%
+    ),
+    var(--eko-cream);
+  scrollbar-width: thin;
+  scrollbar-color: #bdddd0 transparent;
+}
+
+.ekoneko-chat-intro {
+  text-align: center;
+  margin: 0 0 20px;
+  color: #72958a;
+  font-size: 11px;
+}
+
+.ekoneko-chat-intro span {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 3px;
+  color: #4a9d8b;
+}
+
+.ekoneko-chat-intro p {
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+/* Message bubbles */
+
+.ekoneko-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.ekoneko-message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  width: 100%;
+}
+
+.ekoneko-message-row-user {
+  justify-content: flex-end;
+}
+
+.ekoneko-message-row-bot {
+  justify-content: flex-start;
+}
+
+.ekoneko-mini-avatar {
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e1f3e9;
+  font-size: 15px;
+}
+
+.ekoneko-message {
+  max-width: 82%;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ekoneko-message-bot {
+  background: #e8f4ec;
+  border: 1px solid #d9eadf;
+  border-radius: 15px 15px 15px 4px;
+  color: #315d51;
+}
+
+.ekoneko-message-user {
+  background: linear-gradient(135deg, #247c70, #398e7e);
+  border-radius: 15px 15px 4px 15px;
+  color: white;
+}
+
+/* Typing indicator */
+
+.ekoneko-typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 15px 14px;
+}
+
+.ekoneko-typing span {
+  width: 6px;
+  height: 6px;
+  background: #71a99a;
+  border-radius: 50%;
+  animation: ekoneko-dot 1s infinite ease-in-out;
+}
+
+.ekoneko-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ekoneko-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Suggested questions */
+
+.ekoneko-quick-questions {
+  margin: 19px 0 4px 34px;
+}
+
+.ekoneko-quick-questions > p {
+  color: #72958a;
+  font-size: 11px;
+  margin: 0 0 9px;
+}
+
+.ekoneko-quick-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  margin-bottom: 7px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d1e8dc;
+  background: rgba(255, 255, 255, 0.85);
+  color: #32685b;
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ekoneko-quick-question:hover {
+  background: #e3f5eb;
+  border-color: #93cbb3;
+}
+
+.ekoneko-quick-question span {
+  color: #4b9a85;
+  font-size: 14px;
+}
+
+/* Input */
+
+.ekoneko-chat-input-area {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  border-top: 1px solid #e3eee6;
+  background: #fffef9;
+}
+
+.ekoneko-chat-input-area input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #d8e9df;
+  border-radius: 25px;
+  outline: none;
+  background: #f6faf6;
+  color: #244d4a;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ekoneko-chat-input-area input::placeholder {
+  color: #92aaa0;
+}
+
+.ekoneko-chat-input-area input:focus {
+  border-color: #68ac95;
+  box-shadow: 0 0 0 3px rgba(104, 172, 149, 0.12);
+}
+
+.ekoneko-send-button {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #24786d;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ekoneko-send-button:hover:not(:disabled) {
+  background: #165c54;
+  transform: translateY(-2px);
+}
+
+.ekoneko-send-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ekoneko-chat-footer {
+  flex-shrink: 0;
+  padding: 0 12px 10px;
+  text-align: center;
+  background: #fffef9;
+  color: #92aaa0;
+  font-size: 10px;
+}
+
+.ekoneko-chat-footer span {
+  color: #4b9a85;
+}
+
+/* Animations */
+
+@keyframes ekoneko-window-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ekoneko-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ekoneko-sparkle {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes ekoneko-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+  .ekoneko-chatbot {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .ekoneko-chat-toggle {
+    width: 58px;
+    height: 58px;
+  }
+
+  .ekoneko-chat-window {
+    position: fixed;
+    right: 10px;
+    bottom: 82px;
+    width: calc(100vw - 20px);
+    max-width: 365px;
+    height: min(560px, calc(100dvh - 105px));
+    min-height: 340px;
+  }
+
+  .ekoneko-chat-tooltip {
+    right: 68px;
+    bottom: 12px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ekoneko-chatbot *,
+  .ekoneko-chatbot *::before,
+  .ekoneko-chatbot *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

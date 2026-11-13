@@ -1,0 +1,424 @@
+/* ============================================================
+   EKONEKO — LIQUID GLASS HERO
+   ------------------------------------------------------------
+   IMPORTANT:
+   This file ONLY styles the hero liquid effect.
+   It does NOT change the site's main gradient.
+============================================================ */
+
+
+/* ============================================================
+   HERO ART CONTAINER
+============================================================ */
+
+.hero-art {
+  position: relative;
+  isolation: isolate;
+}
+
+
+/* ============================================================
+   MAIN LIQUID GLASS OBJECT
+============================================================ */
+
+.hero-liquid {
+  position: absolute;
+
+  width: 390px;
+  height: 390px;
+
+  left: 50%;
+  top: 48%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 42% 58% 55% 45% / 48% 43% 57% 52%;
+
+  /*
+    Transparent white glass.
+    This does NOT replace your background gradient.
+  */
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.34),
+      rgba(255, 255, 255, 0.10) 45%,
+      rgba(255, 255, 255, 0.18)
+    );
+
+  /*
+    The most important part of the glass effect.
+  */
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+
+  /*
+    Thin glass boundary.
+  */
+  border: 1px solid rgba(255, 255, 255, 0.55);
+
+  /*
+    Soft outer depth.
+  */
+  box-shadow:
+    0 28px 70px rgba(25, 73, 76, 0.12),
+    0 10px 25px rgba(25, 73, 76, 0.08),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.75),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.15);
+
+  z-index: -2;
+
+  animation:
+    jellyFloat 8s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   GLASS HIGHLIGHT
+============================================================ */
+
+.hero-liquid::before {
+  content: "";
+
+  position: absolute;
+
+  width: 72%;
+  height: 30%;
+
+  top: 7%;
+  left: 10%;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.42),
+      rgba(255, 255, 255, 0)
+    );
+
+  filter: blur(9px);
+
+  transform: rotate(-13deg);
+
+  opacity: 0.65;
+
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   SMALL INTERNAL GLASS REFLECTION
+============================================================ */
+
+.hero-liquid::after {
+  content: "";
+
+  position: absolute;
+
+  width: 110px;
+  height: 110px;
+
+  right: 12%;
+  bottom: 12%;
+
+  border-radius: 45%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.30),
+      rgba(255, 255, 255, 0) 70%
+    );
+
+  filter: blur(5px);
+
+  opacity: 0.65;
+
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   FIRST GLASS RING / LIQUID LAYER
+============================================================ */
+
+.hero-liquid-ripple {
+  position: absolute;
+
+  width: 270px;
+  height: 155px;
+
+  left: 53%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(-12deg);
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.08);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.42);
+
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.48),
+    inset -2px -3px 10px rgba(255, 255, 255, 0.08),
+    0 12px 30px rgba(20, 75, 77, 0.07);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  z-index: -1;
+
+  animation:
+    liquidPulse 7s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   SECOND GLASS LAYER
+============================================================ */
+
+.hero-liquid-ripple.ripple-two {
+  width: 150px;
+  height: 260px;
+
+  left: 42%;
+  top: 43%;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(18deg);
+
+  border-radius:
+    55% 45% 48% 52% /
+    43% 54% 46% 57%;
+
+  background:
+    rgba(255, 255, 255, 0.06);
+
+  animation:
+    liquidPulseTwo 9s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   SPECULAR EDGE
+============================================================ */
+
+.hero-art::before {
+  content: "";
+
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  left: 50%;
+  top: 48%;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(-25deg);
+
+  border-radius: 50%;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.52);
+
+  border-left:
+    1px solid rgba(255, 255, 255, 0.22);
+
+  filter: blur(0.3px);
+
+  opacity: 0.7;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+/* ============================================================
+   SOFT GLASS SHADOW
+============================================================ */
+
+.hero-art::after {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 70px;
+
+  left: 50%;
+  bottom: 9%;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    rgba(21, 67, 70, 0.10);
+
+  filter: blur(24px);
+
+  opacity: 0.45;
+
+  pointer-events: none;
+
+  z-index: -3;
+}
+
+
+/* ============================================================
+   JELLY FLOAT
+============================================================ */
+
+@keyframes jellyFloat {
+
+  0% {
+    transform:
+      translate(-50%, -50%)
+      rotate(-2deg)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate(-50%, calc(-50% - 10px))
+      rotate(2deg)
+      scale(1.025, 0.985);
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      rotate(-2deg)
+      scale(1);
+  }
+
+}
+
+
+/* ============================================================
+   LIQUID PULSE
+============================================================ */
+
+@keyframes liquidPulse {
+
+  0% {
+    transform:
+      translate(-50%, -50%)
+      rotate(-12deg)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      rotate(-9deg)
+      scale(1.045, 0.96);
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      rotate(-12deg)
+      scale(1);
+  }
+
+}
+
+
+/* ============================================================
+   SECONDARY LIQUID PULSE
+============================================================ */
+
+@keyframes liquidPulseTwo {
+
+  0% {
+    transform:
+      translate(-50%, -50%)
+      rotate(18deg)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      rotate(23deg)
+      scale(0.94, 1.05);
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      rotate(18deg)
+      scale(1);
+  }
+
+}
+
+
+/* ============================================================
+   REDUCE MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-liquid,
+  .hero-liquid-ripple,
+  .hero-liquid-ripple.ripple-two {
+    animation: none;
+  }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 900px) {
+
+  .hero-liquid {
+    width: 320px;
+    height: 320px;
+  }
+
+  .hero-liquid-ripple {
+    width: 220px;
+    height: 125px;
+  }
+
+  .hero-liquid-ripple.ripple-two {
+    width: 125px;
+    height: 210px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .hero-liquid {
+    width: 270px;
+    height: 270px;
+  }
+
+  .hero-liquid-ripple {
+    width: 185px;
+    height: 105px;
+  }
+
+  .hero-liquid-ripple.ripple-two {
+    width: 105px;
+    height: 175px;
+  }
+
+}

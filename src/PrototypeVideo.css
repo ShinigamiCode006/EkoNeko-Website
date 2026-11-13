@@ -1,0 +1,496 @@
+/* =====================================================
+   EKONEKO — PROTOTYPE VIDEO
+   Soft water reveal
+   ===================================================== */
+
+/* =========================================================
+   EKONEKO PROTOTYPE VIDEO
+   Water splash → video reveal
+   ========================================================= */
+
+.prototype-video-section {
+  position: relative;
+  width: 100%;
+  min-height: 600px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 0 20px;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SOFT WATER ATMOSPHERE
+   ========================================================= */
+
+.prototype-video-section::before {
+  content: "";
+
+  position: absolute;
+  width: 620px;
+  height: 420px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(120, 185, 180, 0.18),
+      rgba(120, 185, 180, 0.06) 45%,
+      transparent 72%
+    );
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+
+/* =========================================================
+   WATER SPLASH
+   ========================================================= */
+
+.water-splash-intro {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 500px;
+  height: 500px;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 20;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   MAIN SPLASH RING
+   ========================================================= */
+
+.splash-main-ring {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 300px;
+  height: 300px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  border: 7px solid rgba(87, 156, 158, 0.58);
+
+  box-shadow:
+    0 0 0 8px rgba(255, 255, 255, 0.18),
+    0 0 22px rgba(71, 143, 148, 0.28),
+    inset 0 0 25px rgba(92, 168, 168, 0.18);
+}
+
+
+/* =========================================================
+   SECONDARY WATER RING
+   ========================================================= */
+
+.splash-inner-ring {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 190px;
+  height: 190px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  border: 3px solid rgba(111, 179, 177, 0.7);
+
+  box-shadow:
+    0 0 14px rgba(86, 157, 157, 0.22),
+    inset 0 0 16px rgba(91, 166, 166, 0.15);
+}
+
+
+/* =========================================================
+   LARGE WATER DROPS
+   ========================================================= */
+
+.water-drop {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 12px;
+  height: 22px;
+
+  border-radius: 70% 70% 55% 55%;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.95),
+      rgba(90,170,175,0.72)
+    );
+
+  box-shadow:
+    0 0 9px rgba(93, 166, 169, 0.35);
+
+  opacity: 0;
+
+  animation:
+    splashDrop 1.8s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+
+/* Individual drop directions */
+
+.drop-1 {
+  --x: -170px;
+  --y: -115px;
+  --r: -28deg;
+  animation-delay: .15s;
+}
+
+.drop-2 {
+  --x: 175px;
+  --y: -95px;
+  --r: 30deg;
+  animation-delay: .22s;
+}
+
+.drop-3 {
+  --x: -195px;
+  --y: 45px;
+  --r: -55deg;
+  animation-delay: .28s;
+}
+
+.drop-4 {
+  --x: 190px;
+  --y: 65px;
+  --r: 52deg;
+  animation-delay: .18s;
+}
+
+.drop-5 {
+  --x: -100px;
+  --y: 175px;
+  --r: -12deg;
+  animation-delay: .32s;
+}
+
+.drop-6 {
+  --x: 95px;
+  --y: 175px;
+  --r: 14deg;
+  animation-delay: .25s;
+}
+
+.drop-7 {
+  --x: -55px;
+  --y: -195px;
+  --r: -8deg;
+  animation-delay: .12s;
+}
+
+.drop-8 {
+  --x: 60px;
+  --y: -185px;
+  --r: 9deg;
+  animation-delay: .2s;
+}
+
+
+/* =========================================================
+   TINY DROPLETS
+   ========================================================= */
+
+.tiny-drop {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 5px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: rgba(78, 150, 157, 0.7);
+
+  opacity: 0;
+
+  animation:
+    tinySplashDrop 1.9s ease-out forwards;
+}
+
+.tiny-1 {
+  --x: -220px;
+  --y: -155px;
+  animation-delay: .1s;
+}
+
+.tiny-2 {
+  --x: 215px;
+  --y: -145px;
+  animation-delay: .2s;
+}
+
+.tiny-3 {
+  --x: -235px;
+  --y: 105px;
+  animation-delay: .25s;
+}
+
+.tiny-4 {
+  --x: 230px;
+  --y: 110px;
+  animation-delay: .16s;
+}
+
+.tiny-5 {
+  --x: -125px;
+  --y: 210px;
+  animation-delay: .3s;
+}
+
+.tiny-6 {
+  --x: 135px;
+  --y: 205px;
+  animation-delay: .24s;
+}
+
+
+/* =========================================================
+   DROP ANIMATIONS
+   ========================================================= */
+
+@keyframes splashDrop {
+  0% {
+    transform:
+      translate(-50%, -50%)
+      scale(0.25)
+      rotate(var(--r));
+
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translate(
+        calc(-50% + var(--x)),
+        calc(-50% + var(--y))
+      )
+      scale(0.8)
+      rotate(var(--r));
+
+    opacity: 0;
+  }
+}
+
+
+@keyframes tinySplashDrop {
+  0% {
+    transform:
+      translate(-50%, -50%)
+      scale(0.2);
+
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform:
+      translate(
+        calc(-50% + var(--x)),
+        calc(-50% + var(--y))
+      )
+      scale(1);
+
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   VIDEO
+   ========================================================= */
+
+.prototype-video-container {
+  position: relative;
+
+  width: min(100%, 1100px);
+
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  border-radius: 26px;
+
+  background: #dbe8e6;
+
+  box-shadow:
+    0 30px 70px rgba(28, 72, 73, 0.18),
+    0 8px 22px rgba(28, 72, 73, 0.12);
+
+  z-index: 5;
+}
+
+
+.prototype-video {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* subtle light passing over video */
+
+.video-shine {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255,255,255,0.12) 48%,
+      transparent 72%
+    );
+
+  transform: translateX(-100%);
+
+  animation: videoShine 7s ease-in-out 3s infinite;
+}
+
+
+@keyframes videoShine {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  35%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   CAPTION
+   ========================================================= */
+
+.prototype-video-caption {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  margin-top: 22px;
+
+  font-family: var(--mono);
+
+  font-size: 9px;
+
+  letter-spacing: 0.14em;
+
+  color: #6e918c;
+
+  z-index: 5;
+}
+
+
+.caption-line {
+  width: 42px;
+  height: 1px;
+
+  background: #9bbab4;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .prototype-video-section {
+    min-height: 420px;
+  }
+
+  .water-splash-intro {
+    width: 330px;
+    height: 330px;
+  }
+
+  .splash-main-ring {
+    width: 210px;
+    height: 210px;
+  }
+
+  .splash-inner-ring {
+    width: 135px;
+    height: 135px;
+  }
+
+  .prototype-video-container {
+    border-radius: 18px;
+  }
+
+  .prototype-video-caption {
+    font-size: 8px;
+    gap: 9px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .water-splash-intro {
+    display: none;
+  }
+
+  .prototype-video-container {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .video-shine {
+    animation: none;
+  }
+}

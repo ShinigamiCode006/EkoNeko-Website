@@ -1,0 +1,90 @@
+/* the "why" section hosts the calm meadow; its text sits above it */
+.intro { position: relative; overflow: hidden; isolation: isolate; }
+.intro > .wrap { position: relative; z-index: 1; }
+.intro .leaf-art svg { display: none; }
+
+.wind { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.wind.is-paused, .wind.is-paused * { animation-play-state: paused !important; }
+
+.wind-wash {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(55% 55% at 90% 20%, rgba(190, 215, 170, .28), transparent 70%),
+    radial-gradient(50% 45% at 6% 92%, rgba(197, 215, 217, .45), transparent 72%);
+}
+.wind-sun {
+  position: absolute; top: -18%; right: -8%; width: 62%; height: 78%;
+  background: radial-gradient(closest-side, rgba(255, 244, 200, .7), rgba(255, 244, 200, 0) 72%);
+  animation: sun-breathe 10s ease-in-out infinite alternate;
+}
+@keyframes sun-breathe { from { opacity: .65; transform: scale(.96); } to { opacity: 1; transform: scale(1.05); } }
+
+/* the painted meadow: soft edges are part of the picture, we just feather the left side */
+.wind-scene {
+  position: absolute; top: 0; right: 0; height: 100%;
+  aspect-ratio: 1203 / 1281; max-width: 64%;
+  transform-origin: 70% 60%;
+  animation: scene-drift 26s ease-in-out infinite alternate;
+}
+.wind-scene img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 55% center;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 26%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 26%);
+}
+@keyframes scene-drift { from { transform: scale(1); } to { transform: scale(1.035) translate(-6px, -4px); } }
+@media (max-width: 900px) { .wind-scene { max-width: 100%; opacity: .4; } }
+
+/* thin ribbons of moving air */
+.wind-streaks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.streak {
+  fill: none; stroke: url(#streakGrad); stroke-width: 1.5; stroke-linecap: round;
+  vector-effect: non-scaling-stroke; stroke-dasharray: 150 850; opacity: .8;
+  animation: ribbon var(--t) linear var(--l) infinite;
+}
+@keyframes ribbon { from { stroke-dashoffset: 150; } to { stroke-dashoffset: -1000; } }
+
+/* leaves riding the breeze */
+.leaf { position: absolute; left: 0; animation: cross var(--d) linear var(--l) infinite; opacity: .85; }
+.leaf-bob { animation: bob 5.2s ease-in-out infinite alternate; }
+.leaf-spin { animation: tumble 7.5s ease-in-out infinite alternate; }
+.leaf-spin svg { display: block; width: 100%; height: auto; }
+@keyframes cross { from { transform: translateX(-12vw); } to { transform: translateX(112vw); } }
+@keyframes bob { from { transform: translateY(-20px); } to { transform: translateY(24px); } }
+@keyframes tumble { from { transform: rotate(-28deg) rotateY(0deg); } to { transform: rotate(32deg) rotateY(55deg); } }
+
+/* droplets and golden pollen drifting on the air */
+.drop {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .95) 0 18%, rgba(190, 225, 215, .35) 45%, rgba(120, 175, 160, .22) 100%);
+  border: 1px solid rgba(110, 170, 155, .55); box-shadow: 0 2px 4px rgba(60, 110, 100, .12);
+  opacity: 0; animation: drift var(--d) ease-in-out var(--l) infinite;
+}
+@keyframes drift { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(80px, -38px); } }
+.pollen {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: rgba(244, 218, 120, .95); box-shadow: 0 0 7px rgba(255, 228, 130, .95);
+  opacity: 0; animation: float-up var(--d) ease-in-out var(--l) infinite;
+}
+@keyframes float-up { 0% { opacity: 0; transform: translate(0, 0); } 25% { opacity: .9; } 75% { opacity: .9; } 100% { opacity: 0; transform: translate(26px, -110px); } }
+
+/* blue butterflies wandering through the whole section */
+.fly { position: absolute; z-index: 2; }
+.fly-a { animation: fly-a var(--d) ease-in-out var(--l) infinite alternate; }
+.fly-b { animation: fly-b var(--d) ease-in-out var(--l) infinite alternate; }
+.fly-c { animation: fly-c var(--d) ease-in-out var(--l) infinite alternate; }
+.fly-d { animation: fly-d var(--d) ease-in-out var(--l) infinite alternate; }
+.fly .bfly { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(50, 100, 130, .22)); animation: tilt 5s ease-in-out infinite alternate; }
+.bfly .wing { transform-box: view-box; transform-origin: 30px 26px; animation: flap var(--f, .45s) ease-in-out infinite alternate; }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.16); } }
+@keyframes tilt { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+@keyframes fly-a { 0% { transform: translate(0, 0); } 22% { transform: translate(12vw, -7vh); } 48% { transform: translate(26vw, 5vh); } 74% { transform: translate(14vw, 15vh); } 100% { transform: translate(34vw, -3vh); } }
+@keyframes fly-b { 0% { transform: translate(0, 0); } 28% { transform: translate(-10vw, -9vh); } 55% { transform: translate(-22vw, 2vh); } 80% { transform: translate(-12vw, 11vh); } 100% { transform: translate(-30vw, -6vh); } }
+@keyframes fly-c { 0% { transform: translate(0, 0); } 25% { transform: translate(-8vw, 10vh); } 52% { transform: translate(6vw, 16vh); } 78% { transform: translate(-14vw, 6vh); } 100% { transform: translate(-4vw, -8vh); } }
+@keyframes fly-d { 0% { transform: translate(0, 0); } 30% { transform: translate(9vw, 8vh); } 58% { transform: translate(20vw, -5vh); } 82% { transform: translate(8vw, -12vh); } 100% { transform: translate(24vw, 6vh); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wind *, .wind { animation: none !important; }
+  .leaf { left: 40%; }
+  .drop, .pollen { opacity: .8; }
+}

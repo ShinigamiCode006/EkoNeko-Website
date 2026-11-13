@@ -1,0 +1,29 @@
+{
+  "model_name": "SmallMLP",
+  "input_features": [
+    "R2_600_1000_area",
+    "peak_7_prominence",
+    "peak_6_prominence",
+    "peak_8_prominence",
+    "peak_5_prominence",
+    "R1_200_600_area",
+    "n_detected_peaks",
+    "peak_7_intensity",
+    "peak_2_intensity",
+    "R4_1400_1800_area",
+    "peak_7_position",
+    "peak_3_width_points"
+  ],
+  "class_to_int": {
+    "PE": 0,
+    "PET": 1,
+    "PP": 2
+  },
+  "int_to_class": {
+    "0": "PE",
+    "1": "PET",
+    "2": "PP"
+  },
+  "input_count": 12,
+  "output_count": 3
+}

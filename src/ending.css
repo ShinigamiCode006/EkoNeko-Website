@@ -1,0 +1,171 @@
+/* =====================================================
+   EKONEKO — WARM ENDING
+   (selectors start with "section.closing" so they win over styles.css,
+   which main.jsx loads after the components)
+   ===================================================== */
+
+section.closing {
+  background:
+    radial-gradient(44% 48% at 50% 52%, rgba(255, 249, 232, .9), transparent 76%),
+    linear-gradient(180deg, #eeead9 0%, #ebe5d4 100%);
+}
+section.closing .closing-inner { position: relative; z-index: 2; }
+
+.end-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.end-scene.is-paused *, .end-scene.is-paused { animation-play-state: paused !important; }
+
+/* ---------- warm light ---------- */
+.end-glow { position: absolute; border-radius: 50%; }
+.end-glow-sun {
+  right: -12%;
+  top: -42%;
+  width: 72%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(250, 205, 146, .6), rgba(250, 205, 146, 0) 66%);
+  animation: end-glow 13s ease-in-out infinite alternate;
+}
+.end-glow-leaf {
+  left: -14%;
+  bottom: -46%;
+  width: 62%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(176, 208, 190, .55), rgba(176, 208, 190, 0) 66%);
+  animation: end-glow 16s ease-in-out -5s infinite alternate;
+}
+@keyframes end-glow {
+  from { opacity: .72; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+/* ---------- dandelions: bottom-left, bending with the wind ---------- */
+.end-dande {
+  position: absolute;
+  left: -1%;
+  bottom: -4%;
+  height: 90%;
+  aspect-ratio: 857 / 1148;
+  transform-origin: 46% 100%;
+  animation: end-dande-sway 10s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.end-dande img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  opacity: .96;
+  /* the painting's outer speckles dissolve instead of ending on a hard edge */
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 16%), linear-gradient(to bottom, transparent 0%, #000 9%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, transparent 0%, #000 16%), linear-gradient(to bottom, transparent 0%, #000 9%);
+  mask-composite: intersect;
+}
+@keyframes end-dande-sway {
+  from { transform: perspective(1100px) rotateZ(.2deg) rotateY(5deg); }
+  to { transform: perspective(1100px) rotateZ(2.4deg) rotateY(-4deg); }
+}
+
+/* ---------- the cat's branch: top-right ---------- */
+.end-branch {
+  position: absolute;
+  top: 0;
+  right: -1.5%;
+  height: 100%;
+  aspect-ratio: 792 / 1130;
+}
+.end-trunk, .end-limb {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* two complementary masks: the trunk stays rooted, the limb is free to move */
+.end-trunk {
+  -webkit-mask-image: linear-gradient(to right, transparent 79%, #000 88%);
+  mask-image: linear-gradient(to right, transparent 79%, #000 88%);
+}
+.end-limb-sway {
+  position: absolute;
+  inset: 0;
+  transform-origin: 88% 38%;
+  animation: end-limb-sway 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.end-limb {
+  transform-origin: 88% 38%;
+  animation: end-limb-gust 14s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(to right, #000 79%, transparent 88%);
+  mask-image: linear-gradient(to right, #000 79%, transparent 88%);
+}
+@keyframes end-limb-sway {
+  from { transform: perspective(1100px) rotateZ(-1.5deg) rotateY(-5deg) translateX(-3px); }
+  to { transform: perspective(1100px) rotateZ(1.2deg) rotateY(5deg) translateX(4px); }
+}
+@keyframes end-limb-gust {
+  0%, 60%, 100% { transform: skewX(0deg); }
+  74% { transform: skewX(-1.7deg) translateX(-5px); }
+  88% { transform: skewX(.8deg); }
+}
+
+/* ---------- seeds and blossoms riding the wind across the whole screen ---------- */
+.end-breeze {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+}
+.end-fly {
+  position: absolute;
+  opacity: 0;
+  animation: end-blow var(--d) linear var(--l) infinite;
+  will-change: transform, opacity;
+}
+.end-bob { animation: end-bob var(--bd) ease-in-out infinite alternate; }
+.end-spin {
+  transform-style: preserve-3d;
+  animation: end-tumble var(--sd) ease-in-out infinite alternate;
+}
+.end-spin.is-blossom { animation-name: end-flutter; }
+.end-spin svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+@keyframes end-blow {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  6% { opacity: var(--o); }
+  92% { opacity: var(--o); }
+  100% { transform: translate3d(112vw, var(--rise), 0); opacity: 0; }
+}
+@keyframes end-bob {
+  from { transform: translateY(calc(var(--a) * -1)); }
+  to { transform: translateY(var(--a)); }
+}
+@keyframes end-tumble {
+  from { transform: rotateZ(-26deg) rotateY(-58deg) rotateX(10deg); }
+  to { transform: rotateZ(34deg) rotateY(58deg) rotateX(-14deg); }
+}
+@keyframes end-flutter {
+  from { transform: rotateZ(-70deg) rotateX(55deg) rotateY(-20deg); }
+  to { transform: rotateZ(80deg) rotateX(-40deg) rotateY(30deg); }
+}
+
+/* ---------- smaller screens: keep the corners, keep the words readable ---------- */
+@media (max-width: 900px) {
+  .end-branch { height: 74%; right: -6%; }
+  .end-dande { height: 72%; left: -8%; }
+}
+@media (max-width: 640px) {
+  section.closing { padding-bottom: 190px; }
+  .end-branch { height: 52%; right: -8%; }
+  .end-dande { height: 60%; left: -10%; }
+  .end-fly:nth-child(3n) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .end-scene *, .end-scene { animation: none !important; }
+  .end-fly { display: none; }
+}
