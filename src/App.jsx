@@ -10,6 +10,7 @@ import PrototypeReveal from "./PrototypeReveal.jsx";
 import EndingScenery from "./EndingScenery.jsx";
 
 import EkoNekoChatbot from "./src/EkoNekoChatbot.jsx";
+import EkoNekoDashboard from "./EkoNekoDashboard.jsx";
 
 import { Step1Art, Step2Art, Step3Art } from "./StepArt.jsx";
 
@@ -72,7 +73,462 @@ function Butterfly({ className = "" }) {
    EKONEKO ML PREDICTOR
 ============================================================ */
 
+/* ============================================================
+   EKONEKO RANDOM FOREST PREDICTOR
+   Added alongside the original code. The original Raman
+   predictor code below is retained unchanged but bypassed.
+============================================================ */
+
+function EkoNekoRandomForestPredictor() {
+  const API_BASE_URL = (
+    import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
+  ).replace(/\/$/, "");
+
+  const initialFeatures = {
+    speckle_contrast: 0.386,
+    blur_score: 0.56,
+    laser_power_mw: 4.83,
+    capture_ok: 1,
+  };
+
+  const [features, setFeatures] = React.useState({ ...initialFeatures });
+  const [result, setResult] = React.useState(null);
+  const [loading, setLoading] = React.useState(false);
+  const [error, setError] = React.useState("");
+
+  const updateFeature = (name, value) => {
+    setFeatures((current) => ({
+      ...current,
+      [name]: value === "" ? "" : Number(value),
+    }));
+    setResult(null);
+    setError("");
+  };
+
+  const resetFeatures = () => {
+    setFeatures({ ...initialFeatures });
+    setResult(null);
+    setError("");
+  };
+
+  const runPrediction = async () => {
+    const keys = Object.keys(initialFeatures);
+    const missing = keys.some(
+      (key) => features[key] === "" || !Number.isFinite(Number(features[key]))
+    );
+
+    if (missing) {
+      setError("Please enter a valid value for all four features.");
+      return;
+    }
+
+    if (![0, 1].includes(Number(features.capture_ok))) {
+      setError("Capture quality must be 0 (invalid) or 1 (valid).");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    setResult(null);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/model/predict`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          speckle_contrast: Number(features.speckle_contrast),
+          blur_score: Number(features.blur_score),
+          laser_power_mw: Number(features.laser_power_mw),
+          capture_ok: Number(features.capture_ok),
+        }),
+      });
+
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error(`API returned ${response.status}: ${detail}`);
+      }
+
+      const prediction = await response.json();
+      setResult(prediction);
+    } catch (problem) {
+      console.error("EkoNeko prediction request failed:", problem);
+      setError(
+        `Could not connect to ${API_BASE_URL}. Check that the backend is running, ` +
+        `the API URL is correct, and CORS allows this website. (${problem.message})`
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const probabilities = result?.class_probabilities || {};
+  const detected = result?.result === "detected";
+  const inputStyle = {
+    width: "100%",
+    boxSizing: "border-box",
+    padding: "13px 14px",
+    borderRadius: "14px",
+    border: "1px solid #d5e0de",
+    background: "#ffffff",
+    color: "#163f3c",
+    fontSize: "15px",
+  };
+  const labelStyle = {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    color: "#68817f",
+    fontSize: "13px",
+    fontWeight: 600,
+  };
+
+  return (
+    <section
+      className="section-pad ekoneko-ml-section"
+      id="ml"
+      style={{
+        background: "linear-gradient(180deg, #f4f5ed 0%, #edf5f0 100%)",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={rise}
+          style={{ marginBottom: "42px" }}
+        >
+          <p className="eyebrow dark-eyebrow" style={{ marginBottom: "18px" }}>
+            <span className="eyebrow-dot" />
+            EKONEKO ML LAB
+          </p>
+          <h2 style={{ maxWidth: "850px", marginBottom: "20px" }}>
+            Read the pattern.
+            <br />
+            <em>Detect what may be hidden.</em>
+          </h2>
+          <p
+            style={{
+              maxWidth: "760px",
+              fontSize: "17px",
+              lineHeight: 1.8,
+              color: "#527078",
+            }}
+          >
+            Explore EkoNeko's trained Random Forest model. Enter the four
+            image- and laser-derived features to classify the sample as
+            microplastic detected or not detected.
+          </p>
+        </motion.div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+            gap: "26px",
+            alignItems: "stretch",
+          }}
+        >
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={rise}
+            style={{
+              background: "rgba(255,255,255,0.9)",
+              border: "1px solid rgba(32,75,72,0.14)",
+              borderRadius: "30px",
+              padding: "clamp(22px, 4vw, 32px)",
+              boxShadow: "0 20px 60px rgba(32,75,72,0.08)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "14px",
+                marginBottom: "25px",
+                flexWrap: "wrap",
+              }}
+            >
+              <div>
+                <h3 style={{ margin: 0, color: "#163f3c" }}>
+                  Model input features
+                </h3>
+                <p style={{ margin: "7px 0 0", color: "#77908f" }}>
+                  Four inputs required by the saved model
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={resetFeatures}
+                style={{
+                  border: "1px solid #bfd1cf",
+                  background: "#ffffff",
+                  borderRadius: "999px",
+                  padding: "10px 15px",
+                  cursor: "pointer",
+                }}
+              >
+                Reset values
+              </button>
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+                gap: "17px 14px",
+              }}
+            >
+              <label style={labelStyle}>
+                Speckle contrast
+                <input
+                  type="number"
+                  step="any"
+                  value={features.speckle_contrast}
+                  onChange={(event) =>
+                    updateFeature("speckle_contrast", event.target.value)
+                  }
+                  style={inputStyle}
+                />
+              </label>
+
+              <label style={labelStyle}>
+                Blur score
+                <input
+                  type="number"
+                  step="any"
+                  value={features.blur_score}
+                  onChange={(event) =>
+                    updateFeature("blur_score", event.target.value)
+                  }
+                  style={inputStyle}
+                />
+              </label>
+
+              <label style={labelStyle}>
+                Laser power (mW)
+                <input
+                  type="number"
+                  step="any"
+                  value={features.laser_power_mw}
+                  onChange={(event) =>
+                    updateFeature("laser_power_mw", event.target.value)
+                  }
+                  style={inputStyle}
+                />
+              </label>
+
+              <label style={labelStyle}>
+                Capture quality
+                <select
+                  value={features.capture_ok}
+                  onChange={(event) =>
+                    updateFeature("capture_ok", event.target.value)
+                  }
+                  style={inputStyle}
+                >
+                  <option value={1}>1 — Valid capture</option>
+                  <option value={0}>0 — Invalid capture</option>
+                </select>
+              </label>
+            </div>
+
+            <button
+              type="button"
+              onClick={runPrediction}
+              disabled={loading}
+              style={{
+                width: "100%",
+                marginTop: "27px",
+                padding: "17px",
+                border: "none",
+                borderRadius: "999px",
+                background: loading ? "#527c77" : "#123f3b",
+                color: "#ffffff",
+                fontSize: "16px",
+                fontWeight: 700,
+                cursor: loading ? "wait" : "pointer",
+              }}
+            >
+              {loading ? "Analyzing features..." : "Run microplastic detection →"}
+            </button>
+
+            {error && (
+              <div
+                role="alert"
+                style={{
+                  marginTop: "16px",
+                  padding: "14px 16px",
+                  borderRadius: "14px",
+                  background: "#fff1f1",
+                  color: "#a33d3d",
+                  fontSize: "13px",
+                  lineHeight: 1.6,
+                  overflowWrap: "anywhere",
+                }}
+              >
+                {error}
+              </div>
+            )}
+
+            <p
+              style={{
+                margin: "17px 0 0",
+                color: "#77908f",
+                fontSize: "12px",
+                lineHeight: 1.6,
+              }}
+            >
+              Preset values are for API testing only. Meaningful sample
+              assessment requires features extracted from the actual camera
+              and sensor-processing pipeline.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={delayed(0.08)}
+            style={{
+              background: "linear-gradient(145deg, #15564f, #286f66)",
+              borderRadius: "30px",
+              padding: "clamp(25px, 4vw, 38px)",
+              color: "#ffffff",
+              minHeight: "440px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              boxShadow: "0 25px 70px rgba(21,86,79,0.18)",
+            }}
+          >
+            {!result ? (
+              <div style={{ textAlign: "center" }}>
+                <div
+                  aria-hidden="true"
+                  style={{
+                    width: "72px",
+                    height: "72px",
+                    margin: "0 auto 24px",
+                    borderRadius: "50%",
+                    border: "2px solid rgba(255,255,255,0.4)",
+                    display: "grid",
+                    placeItems: "center",
+                    fontSize: "30px",
+                  }}
+                >
+                  ◌
+                </div>
+                <h3 style={{ color: "#ffffff", marginBottom: "12px" }}>
+                  Waiting for features
+                </h3>
+                <p style={{ color: "rgba(255,255,255,0.75)", lineHeight: 1.7 }}>
+                  Enter the four model inputs, then run the EkoNeko classifier.
+                </p>
+              </div>
+            ) : (
+              <div>
+                <p
+                  style={{
+                    textTransform: "uppercase",
+                    letterSpacing: "2px",
+                    fontSize: "12px",
+                    opacity: 0.75,
+                    marginBottom: "12px",
+                  }}
+                >
+                  EKONEKO MODEL RESULT
+                </p>
+                <div
+                  style={{
+                    fontSize: "clamp(38px, 5vw, 58px)",
+                    lineHeight: 1.05,
+                    fontWeight: 700,
+                    margin: "10px 0 14px",
+                  }}
+                >
+                  {detected ? "Detected" : "Not detected"}
+                </div>
+                <p style={{ fontSize: "17px", opacity: 0.9, marginBottom: "28px" }}>
+                  Class {result.prediction} · Probability{" "}
+                  <strong>{(Number(result.probability) * 100).toFixed(1)}%</strong>
+                </p>
+
+                {[
+                  ["Not detected · Class 0", probabilities["0"]],
+                  ["Detected · Class 1", probabilities["1"]],
+                ].map(([label, probability]) => (
+                  <div key={label} style={{ marginBottom: "20px" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "12px",
+                        marginBottom: "7px",
+                        fontSize: "14px",
+                      }}
+                    >
+                      <span>{label}</span>
+                      <strong>
+                        {probability == null
+                          ? "—"
+                          : `${(Number(probability) * 100).toFixed(1)}%`}
+                      </strong>
+                    </div>
+                    <div
+                      style={{
+                        height: "8px",
+                        borderRadius: "99px",
+                        background: "rgba(255,255,255,0.2)",
+                        overflow: "hidden",
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: `${Math.max(
+                            0,
+                            Math.min(100, Number(probability || 0) * 100)
+                          )}%`,
+                          height: "100%",
+                          background: "#e7efe9",
+                          borderRadius: "99px",
+                          transition: "width 0.5s ease",
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+
+                <p
+                  style={{
+                    marginTop: "17px",
+                    padding: "13px 15px",
+                    borderRadius: "13px",
+                    background: "rgba(255,255,255,0.11)",
+                    color: "rgba(255,255,255,0.84)",
+                    fontSize: "12px",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {result.disclaimer}
+                </p>
+              </div>
+            )}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function MLPredictor() {
+  return <EkoNekoRandomForestPredictor />;
+
   const defaultFeatures = {
     mean_intensity: 100,
     std_intensity: 20,
@@ -634,6 +1090,9 @@ function App() {
           <a href="#prototype">
             The prototype
           </a>
+          <a href="#monitoring">
+            Monitoring
+          </a>
         </div>
 
         <a
@@ -1081,6 +1540,14 @@ function App() {
       ====================================================== */}
 
       <MLPredictor />
+
+      {/* ============================================================
+          EKONEKO MONITORING DASHBOARD
+      ============================================================ */}
+
+      <EkoNekoDashboard />
+
+
 
       {/* ======================================================
           CONTACT / WARM ENDING

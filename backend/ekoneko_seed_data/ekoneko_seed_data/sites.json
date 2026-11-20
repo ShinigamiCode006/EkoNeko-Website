@@ -1,0 +1,38 @@
+[
+  {
+    "site_id": "S-01",
+    "site_name": "Sambhar Lake",
+    "lat": 26.9,
+    "lng": 75.2
+  },
+  {
+    "site_id": "S-02",
+    "site_name": "Jaipur Water Works Inlet",
+    "lat": 26.9124,
+    "lng": 75.7873
+  },
+  {
+    "site_id": "S-03",
+    "site_name": "Ana Sagar Lake",
+    "lat": 26.4743,
+    "lng": 74.6228
+  },
+  {
+    "site_id": "S-04",
+    "site_name": "Man Sagar Lake",
+    "lat": 26.9533,
+    "lng": 75.8459
+  },
+  {
+    "site_id": "S-05",
+    "site_name": "Pushkar Lake",
+    "lat": 26.4897,
+    "lng": 74.5511
+  },
+  {
+    "site_id": "S-06",
+    "site_name": "Fateh Sagar Lake",
+    "lat": 24.5958,
+    "lng": 73.6797
+  }
+]
