@@ -2,7 +2,10 @@
 import React, { useEffect, useState, useCallback } from "react";
 import "./EkoNekoDashboard.css";
 
-const API = "http://127.0.0.1:8000";
+const API = (
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://ekoneko-website.onrender.com"
+).replace(/\/$/, "");
 
 export default function EkoNekoDashboard() {
   const [summary, setSummary] = useState(null);
